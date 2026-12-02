@@ -14,6 +14,13 @@ import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+# PowerShell may expose a legacy Windows code page that cannot print Vietnamese.
+if hasattr(sys.stdout, "reconfigure"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+    except (OSError, ValueError):
+        pass
+
 ROOT = Path(__file__).resolve().parent
 SECTIONS = ["Ý tưởng", "Dữ liệu", "Model", "Đo trung thực", "App", "Thử nghiệm", "Hạn chế", "Cách chạy"]
 DEMO_EXT = {".gif", ".mp4", ".webm", ".mov", ".png", ".jpg", ".jpeg"}
